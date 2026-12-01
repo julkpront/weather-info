@@ -1,0 +1,132 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #eef3f8;
+  --card: #ffffff;
+  --text: #1f2a37;
+  --muted: #5b6b7c;
+  --accent: #2b6cb0;
+  --error: #c53030;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+}
+
+.weather {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  color: var(--accent);
+}
+
+h2 {
+  margin: 1.5rem 0 1rem;
+  font-size: 1.25rem;
+}
+
+/* ---- Formulario ---- */
+.weather-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.weather-form input {
+  flex: 1;
+  max-width: 400px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #c5d0db;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.weather-form button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.weather-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.status--error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* ---- Lista y tarjetas ---- */
+.weather-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.weather-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+}
+
+.weather-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid #e3e9ef;
+  margin-bottom: 0.5rem;
+}
+
+.weather-card__header h3 {
+  margin: 0;
+  text-transform: capitalize;
+  font-size: 1.05rem;
+}
+
+.weather-card__header p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.weather-card__hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.weather-card__hours li {
+  display: grid;
+  grid-template-columns: 3.5rem 40px 4rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.weather-card__hours .hour {
+  font-weight: 600;
+}
+
+.weather-card__hours .main {
+  color: var(--muted);
+}
